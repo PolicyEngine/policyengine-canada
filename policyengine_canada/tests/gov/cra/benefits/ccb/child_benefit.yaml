@@ -60,3 +60,76 @@
         child_benefit_eligible_children: 2
   output:
     child_benefit: 7_224.42
+
+- name: Shared custody applies after the income reduction
+  period: 2026
+  absolute_error_margin: 0.001
+  input:
+    people:
+      child:
+        age: 4
+        full_custody: false
+    households:
+      household:
+        members: [child]
+        adjusted_family_net_income: 50_000
+  output:
+    child_benefit: 3_560.545
+
+- name: Shared custody pays half the base when there is no reduction
+  period: 2026
+  input:
+    people:
+      child:
+        age: 4
+        full_custody: false
+    households:
+      household:
+        members: [child]
+        adjusted_family_net_income: 30_000
+  output:
+    child_benefit: 3_998.5
+
+- name: Shared custody pays half the full-custody benefit at the same income
+  period: 2026
+  absolute_error_margin: 0.001
+  input:
+    people:
+      full_custody_child:
+        age: 10
+        full_custody: true
+      shared_custody_child:
+        age: 10
+        full_custody: false
+    households:
+      full_custody_household:
+        members: [full_custody_child]
+        adjusted_family_net_income: 100_000
+      shared_custody_household:
+        members: [shared_custody_child]
+        adjusted_family_net_income: 100_000
+  output:
+    households:
+      full_custody_household:
+        child_benefit: 3_085.654
+      shared_custody_household:
+        child_benefit: 1_542.827
+
+- name: Mixed custody averages benefits for both children and the full-custody child
+  period: 2026
+  absolute_error_margin: 0.001
+  input:
+    people:
+      full_custody_child:
+        age: 8
+        full_custody: true
+      shared_custody_child:
+        age: 4
+        full_custody: false
+    households:
+      household:
+        members: [full_custody_child, shared_custody_child]
+        adjusted_family_net_income: 50_000
+  output:
+    # ((14_745 - 1_689.255) + (6_748 - 875.91)) / 2
+    child_benefit: 9_463.9175
