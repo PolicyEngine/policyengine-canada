@@ -45,3 +45,30 @@
     qc_taxable_income: 45_105
   output:
     qc_income_tax_before_credits: 6_765.75
+
+- name: Quebec tax at $50,000 and at and one dollar above each 2024 threshold
+  period: 2024
+  absolute_error_margin: 0.002
+  input:
+    province_code: [QC, QC, QC, QC, QC, QC, QC]
+    qc_taxable_income: [50_000, 51_780, 51_781, 103_545, 103_546, 126_000, 126_001]
+  output:
+    qc_income_tax_before_credits: [7_000, 7_249.20, 7_249.39, 17_084.55, 17_084.79, 22_473.75, 22_474.0075]
+
+- name: Quebec tax at $53,000 and at and one dollar above each 2025 threshold
+  period: 2025
+  absolute_error_margin: 0.002
+  input:
+    province_code: [QC, QC, QC, QC, QC, QC, QC]
+    qc_taxable_income: [53_000, 53_255, 53_256, 106_495, 106_496, 129_590, 129_591]
+  output:
+    qc_income_tax_before_credits: [7_420, 7_455.70, 7_455.89, 17_571.30, 17_571.54, 23_114.10, 23_114.3575]
+
+- name: Quebec tax at $54,000 and at and one dollar above each 2026 threshold
+  period: 2026
+  absolute_error_margin: 0.002
+  input:
+    province_code: [QC, QC, QC, QC, QC, QC, QC]
+    qc_taxable_income: [54_000, 54_345, 54_346, 108_680, 108_681, 132_245, 132_246]
+  output:
+    qc_income_tax_before_credits: [7_560, 7_608.30, 7_608.49, 17_931.95, 17_932.19, 23_587.55, 23_587.8075]
