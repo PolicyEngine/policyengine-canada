@@ -1,0 +1,10 @@
+description: Canada limits the secondary earner exemption for the Canada workers benefit to this amount.
+values:
+  2025-01-01: 16_386
+metadata:
+  unit: currency-CAD
+  period: year
+  label: Canada workers benefit maximum secondary earner exemption
+  reference:
+    - title: CRA Schedule 6 (2025), Part B, line 14
+      href: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s6/5000-s6-25e.pdf

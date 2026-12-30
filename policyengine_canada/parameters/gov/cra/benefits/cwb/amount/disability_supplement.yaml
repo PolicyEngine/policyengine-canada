@@ -3,7 +3,7 @@ values:
   2022-12-31: 720
   2023-12-31: 784
   2024-12-31: 821
-  2025-12-31: 843
+  2025-01-01: 843
 metadata:
   unit: currency-CAD
   period: year

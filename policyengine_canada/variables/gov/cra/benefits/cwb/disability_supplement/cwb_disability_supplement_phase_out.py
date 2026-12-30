@@ -9,7 +9,7 @@ class cwb_disability_supplement_phase_out(Variable):
     unit = CAD
 
     def formula(household, period, parameters):
-        income = household("adjusted_family_net_income", period)
+        income = household("cwb_adjusted_family_net_income", period)
         p = parameters(period).gov.cra.benefits.cwb.phase_out.disability_supplement
         category = household("cwb_disability_category", period)
         categories = category.possible_values

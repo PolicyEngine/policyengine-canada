@@ -1,0 +1,164 @@
+- name: Standard Schedule 6 deducts the spouse's working income before phase-out
+  period: 2025
+  input:
+    people:
+      claimant:
+        age: 40
+        is_head: true
+        employment_income: 30_000
+      partner:
+        age: 39
+        is_spouse: true
+        employment_income: 10_000
+    households:
+      family:
+        members: [claimant, partner]
+        province_code: ONT
+  output:
+    adjusted_family_net_income: 40_000
+    cwb_base_phase_out: 0
+    canada_workers_benefit: 2_813
+    cwb_secondary_earner_exemption: 10_000
+    cwb_adjusted_family_net_income: 30_000
+
+- name: Alberta claimant earns less and working income limits the exemption
+  period: 2025
+  input:
+    people:
+      claimant:
+        age: 40
+        is_head: true
+        employment_income: 10_000
+        individual_net_income: 13_000
+      partner:
+        age: 39
+        is_spouse: true
+        employment_income: 30_000
+        individual_net_income: 30_000
+    households:
+      family:
+        members: [claimant, partner]
+        province_code: AB
+  output:
+    cwb_secondary_earner_exemption: 10_000
+    cwb_adjusted_family_net_income: 33_000
+    cwb_base_phase_out: 354.15
+    canada_workers_benefit: 2_458.85
+
+- name: Quebec equal earners use the spouse's adjusted net income
+  period: 2025
+  input:
+    people:
+      claimant:
+        age: 40
+        is_head: true
+        employment_income: 20_000
+        individual_net_income: 20_000
+      partner:
+        age: 39
+        is_spouse: true
+        employment_income: 20_000
+        individual_net_income: 12_000
+        registered_disability_savings_plan_income: 3_000
+    households:
+      family:
+        members: [claimant, partner]
+        province_code: QC
+  output:
+    adjusted_family_net_income: 29_000
+    cwb_secondary_earner_exemption: 9_000
+    cwb_adjusted_family_net_income: 20_000
+    canada_workers_benefit: 2_813
+
+- name: Nunavut couple with one DTC claimant uses line 15 for both reductions
+  period: 2025
+  input:
+    people:
+      claimant:
+        age: 40
+        is_head: true
+        is_head_or_spouse: true
+        dtc_eligible: true
+        employment_income: 40_000
+      partner:
+        age: 39
+        is_spouse: true
+        is_head_or_spouse: true
+        employment_income: 12_000
+    households:
+      family:
+        members: [claimant, partner]
+        province_code: NU
+  output:
+    cwb_secondary_earner_exemption: 12_000
+    cwb_adjusted_family_net_income: 40_000
+    cwb_base_phase_out: 1_404.15
+    cwb_disability_supplement_phase_out: 0
+    canada_workers_benefit: 2_251.85
+
+- name: The published maximum caps the exemption
+  period: 2025
+  input:
+    people:
+      claimant:
+        age: 40
+        is_head: true
+        employment_income: 20_000
+      partner:
+        age: 39
+        is_spouse: true
+        employment_income: 20_000
+    household:
+      members: [claimant, partner]
+  output:
+    cwb_secondary_earner_exemption: 16_386
+    cwb_adjusted_family_net_income: 23_614
+    canada_workers_benefit: 2_813
+
+- name: Single claimant has no secondary earner
+  period: 2025
+  input:
+    age: 40
+    is_head: true
+    employment_income: 30_000
+  output:
+    cwb_secondary_earner_exemption: 0
+    cwb_adjusted_family_net_income: 30_000
+    canada_workers_benefit: 1_161.25
+
+- name: An ineligible spouse and a working child cannot supply the exemption
+  period: 2025
+  input:
+    people:
+      claimant:
+        age: 40
+        is_head: true
+        employment_income: 30_000
+      partner:
+        age: 39
+        is_spouse: true
+        cwb_eligible_spouse: false
+        employment_income: 10_000
+      child:
+        age: 16
+        employment_income: 2_000
+    household:
+      members: [claimant, partner, child]
+  output:
+    cwb_secondary_earner_exemption: 0
+
+- name: Earlier years do not use the 2025 exemption
+  period: 2024
+  input:
+    people:
+      claimant:
+        is_head: true
+        employment_income: 30_000
+      partner:
+        is_spouse: true
+        employment_income: 10_000
+    household:
+      members: [claimant, partner]
+  output:
+    cwb_secondary_earner_exemption: 0
+    cwb_adjusted_family_net_income: 40_000
