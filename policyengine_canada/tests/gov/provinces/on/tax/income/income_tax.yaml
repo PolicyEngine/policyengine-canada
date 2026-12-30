@@ -21,3 +21,59 @@
     on_taxable_income: 100_000
   output:
     on_income_tax_before_credits: 7_406.4086
+
+- name: Ontario 2026 tax around the $53,891 threshold
+  period: 2026
+  absolute_error_margin: 0.002
+  input:
+    people:
+      below: {on_taxable_income: 53_890}
+      at: {on_taxable_income: 53_891}
+      above: {on_taxable_income: 53_892}
+    household:
+      members: [below, at, above]
+      province_code: ONT
+  output:
+    on_income_tax_before_credits: [2_721.4450, 2_721.4955, 2_721.5870]
+
+- name: Ontario 2026 tax around the $107,785 threshold
+  period: 2026
+  absolute_error_margin: 0.002
+  input:
+    people:
+      below: {on_taxable_income: 107_784}
+      at: {on_taxable_income: 107_785}
+      above: {on_taxable_income: 107_786}
+    household:
+      members: [below, at, above]
+      province_code: ONT
+  output:
+    on_income_tax_before_credits: [7_652.7050, 7_652.7965, 7_652.9081]
+
+- name: Ontario 2026 tax around the $150,000 threshold
+  period: 2026
+  absolute_error_margin: 0.002
+  input:
+    people:
+      below: {on_taxable_income: 149_999}
+      at: {on_taxable_income: 150_000}
+      above: {on_taxable_income: 150_001}
+    household:
+      members: [below, at, above]
+      province_code: ONT
+  output:
+    on_income_tax_before_credits: [12_363.8789, 12_363.9905, 12_364.1121]
+
+- name: Ontario 2026 tax around the $220,000 threshold
+  period: 2026
+  absolute_error_margin: 0.002
+  input:
+    people:
+      below: {on_taxable_income: 219_999}
+      at: {on_taxable_income: 220_000}
+      above: {on_taxable_income: 220_001}
+    household:
+      members: [below, at, above]
+      province_code: ONT
+  output:
+    on_income_tax_before_credits: [20_875.8689, 20_875.9905, 20_876.1221]
