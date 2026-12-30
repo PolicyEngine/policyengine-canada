@@ -13,4 +13,6 @@ class ab_spouse_and_common_law_partner_amount_credit(Variable):
         p = parameters(
             period
         ).gov.provinces.ab.tax.income.credits.spouse_and_common_law_partner_amount
-        return max_(0, (p.base - spouse_income))
+        return where(
+            household("is_married", period), max_(0, p.base - spouse_income), 0
+        )
