@@ -1,0 +1,34 @@
+- name: RDSP income counts toward individual income and is excluded from adjusted family income
+  period: 2023
+  input:
+    province_code: ONT
+    age: 40
+    registered_disability_savings_plan_income: 1_000
+  output:
+    total_individual_pre_tax_income: 1_000
+    individual_net_income: 1_000
+    adjusted_family_net_income: 0
+
+- name: Other taxable income remains in adjusted family income
+  period: 2023
+  input:
+    province_code: ONT
+    age: 40
+    other_taxable_income: 1_000
+  output:
+    total_individual_pre_tax_income: 1_000
+    individual_net_income: 1_000
+    adjusted_family_net_income: 1_000
+
+- name: Pension, RDSP and other taxable income each count once
+  period: 2023
+  input:
+    province_code: ONT
+    age: 40
+    pension_and_savings_plan_income: 2_000
+    registered_disability_savings_plan_income: 1_000
+    other_taxable_income: 500
+  output:
+    total_individual_pre_tax_income: 3_500
+    individual_net_income: 3_500
+    adjusted_family_net_income: 2_500
