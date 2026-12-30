@@ -7,7 +7,6 @@ values:
 metadata:
   unit: currency-CAD
   period: year
-  name: canada_workers_benefit_supplement_amount
   label: Canada workers benefit supplement amount
   reference:
   - title: Government of Canada - Canada workers benefit

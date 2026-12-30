@@ -20,7 +20,6 @@ metadata:
   type: marginal_rate
   threshold_unit: currency-CAD
   period: year
-  name: age_amount_higher_credit_amount
   label: age amount credit higher amount
   reference:
   - title: Government of Canada - Canada Age Amount Credit

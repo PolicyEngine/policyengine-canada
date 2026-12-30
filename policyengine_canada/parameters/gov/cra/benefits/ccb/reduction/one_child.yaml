@@ -30,7 +30,6 @@ metadata:
   type: marginal_rate
   rate_unit: /1
   threshold_unit: currency-CAD
-  name: child_benefit_one_child_reduction
   label: Child Benefit one child reduction
   reference:
   - title: Government of Canada - Canada Child Benefit

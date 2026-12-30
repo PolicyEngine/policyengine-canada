@@ -4,7 +4,6 @@ values:
     - employment_income
     - maternity_and_parental_benefit
 metadata:
-  name: training_credit_income_sources
   label: Training credit income sources
   reference:
     - title: Government of Canada - Canada Training Credit

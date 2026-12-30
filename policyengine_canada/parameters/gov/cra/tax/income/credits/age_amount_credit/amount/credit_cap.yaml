@@ -8,7 +8,6 @@ values:
 metadata:
   unit: currency-CAD
   period: year
-  name: age_amount_credit_cap
   label: Age amount credit cap
   reference:
   - title: Government of Canada - Canada Age Amount Credit

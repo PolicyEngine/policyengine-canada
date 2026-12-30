@@ -19,7 +19,6 @@ metadata:
   type: marginal_rate
   rate_unit: /1
   threshold_unit: currency-CAD
-  name: ontario_sales_tax_credit_reduction_single
   label: Ontario sales tax credit reduction single
   reference:
   - title: Government of Canada - Province of Ontario

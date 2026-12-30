@@ -3,7 +3,6 @@ values:
   2020-01-01: 40
 metadata:
   unit: year
-  name: old_age_security_pension_residence_for_full_base_amount
   label: Old Age Security Pension Residence For Full Base Amount
   reference:
   - title: Government of Canada - Old Age Security Pension

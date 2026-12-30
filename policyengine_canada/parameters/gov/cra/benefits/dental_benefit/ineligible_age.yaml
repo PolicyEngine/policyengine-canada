@@ -3,7 +3,6 @@ values:
   2021-01-01: 12
 metadata:
   unit: year
-  name: dental_benefit_ineligible_age
   label: Dental benefit ineligible age
   reference:
   - title: Government of Canada - Canada Dental Benefit

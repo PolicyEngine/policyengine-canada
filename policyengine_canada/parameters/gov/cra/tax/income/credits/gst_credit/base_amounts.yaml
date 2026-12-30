@@ -19,7 +19,6 @@ CHILD:
 metadata:
   unit: currency-CAD
   period: year
-  name: gst_credit_base_amount
   label: GST Credit Base Amount
   reference:
     - title: Government of Canada - GST/HST Credit

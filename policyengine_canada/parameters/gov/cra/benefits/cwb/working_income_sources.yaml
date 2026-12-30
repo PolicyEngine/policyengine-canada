@@ -4,7 +4,6 @@ values:
     - employment_income
     - self_employment_income
 metadata:
-  name: working_income_sources
   label: Working income sources
   reference:
   - title: Government of Canada - Canada workers benefit

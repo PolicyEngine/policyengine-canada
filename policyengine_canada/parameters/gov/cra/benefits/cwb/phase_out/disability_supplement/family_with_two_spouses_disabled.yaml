@@ -20,7 +20,6 @@ metadata:
   type: marginal_rate
   rate_unit: /1
   threshold_unit: currency-CAD
-  name: canada_workers_benefit_disability_supplement_family_with_two_spouses_disabled
   label: Canada workers benefit disability supplement family with two disabled spouses phase out
   reference:
   - title: Government of Canada - Canada workers benefit

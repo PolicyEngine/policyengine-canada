@@ -3,7 +3,6 @@ metadata:
   type: marginal_rate
   threshold_unit: currency-CAD
   rate_unit: /1
-  name: bc_income_tax_rate
   label: British Columbia income tax rates 
   reference:
     - title: Government of Canada - Canadian income tax rates for individuals current and previous years

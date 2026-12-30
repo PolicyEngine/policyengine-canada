@@ -4,7 +4,6 @@ values:
 metadata:
   unit: currency-CAD
   period: year
-  name: school_supply_credit_cap
   label: The credit cap for teaching supply expenses
   reference:
     - title: Government of Canada - Eligible educator school supply tax credit

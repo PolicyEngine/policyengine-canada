@@ -7,7 +7,6 @@ values:
 metadata:
   unit: currency-CAD
   period: year
-  name: canada_workers_benefit_max_base_amount_single
   label: Canada workers benefit maximum base amount for single filers
   reference:
   - title: Government of Canada - Canada workers benefit

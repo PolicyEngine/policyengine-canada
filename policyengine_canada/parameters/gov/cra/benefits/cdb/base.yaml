@@ -8,7 +8,6 @@ values:
 metadata:
   unit: currency-CAD
   period: year
-  name: child_disability_benefit_amount
   label: Child disability benefit amount
   reference:
     - title: Government of Canada - Child disability benefit (CDB)

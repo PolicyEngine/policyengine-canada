@@ -3,7 +3,6 @@ values:
   2020-01-01: 26
 metadata:
   unit: year
-  name: training_credit_lower_age_bracket
   label: Training credit lower age bracket
   reference:
     - title: Government of Canada - Canada Training Credit

@@ -26,7 +26,6 @@ metadata:
   type: marginal_rate
   rate_unit: /1
   threshold_unit: currency-CAD
-  name: canada_workers_benefit_phase_in_rate_single
   label: Canada workers benefit phase in rate single
   reference:
   - title: Government of Canada - Canada workers benefit

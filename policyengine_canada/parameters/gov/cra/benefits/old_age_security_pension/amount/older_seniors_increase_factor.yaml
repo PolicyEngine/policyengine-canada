@@ -3,7 +3,6 @@ values:
   2022-01-01: 0.10
 metadata:
   unit: /1
-  name: old_age_security_pension_older_seniors_increase_factor
   label: Old Age Security Pension Older Seniors Increase Factor
   reference:
   - title: Government of Canada - Old Age Security Pension

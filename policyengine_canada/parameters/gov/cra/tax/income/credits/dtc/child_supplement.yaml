@@ -8,7 +8,6 @@ values:
 metadata:
   unit: currency-CAD
   period: year
-  name: disability_credit_child_supplement
   label: disability credit child supplement
   reference:
     - title: CRA Federal Worksheet 5000-D1 (2021) - Disability child supplement ($5,053)

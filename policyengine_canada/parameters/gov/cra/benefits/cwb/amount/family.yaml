@@ -7,7 +7,6 @@ values:
 metadata:
   unit: currency-CAD
   period: year
-  name: canada_workers_benefit_max_base_amount_family
   label: Canada workers benefit maximum base amount for families
   reference:
   - title: Government of Canada - Canada workers benefit

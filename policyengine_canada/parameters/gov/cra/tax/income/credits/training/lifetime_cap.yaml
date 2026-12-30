@@ -4,7 +4,6 @@ values:
 metadata:
   unit: currency-CAD
   period: year
-  name: total_training_credit_cap
   label: Total lifetime cap on the training credit
   reference:
     - title: Government of Canada - Canada Training Credit

@@ -14,7 +14,6 @@ values:
           href: https://laws-lois.justice.gc.ca/eng/acts/I-3.3/20220701/P1TT3xt3.html
 metadata:
   unit: year
-  name: climate_action_incentive_adult_age
   label: The maximum age until which a person qualifies as a child for the climate action incentive
   reference:
     - title: Government of Canada - Climate action incentive payment

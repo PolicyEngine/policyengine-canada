@@ -7,7 +7,6 @@ values:
           
 metadata:
   unit: currency-CAD
-  name: gst_credit_singles_boost_maximum
   label: The maximum boost amount for singles. Single parent households will always receive this amount. 
   reference:
     - title: Government of Canada - GST/HST Credit

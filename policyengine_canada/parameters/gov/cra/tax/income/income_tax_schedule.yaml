@@ -61,7 +61,6 @@ metadata:
   type: marginal_rate
   rate_unit: /1
   threshold_unit: currency-CAD
-  name: federal_tax_rates
   label: Federal tax rates
   reference:
   # 2019-2020 rates

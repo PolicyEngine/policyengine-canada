@@ -27,7 +27,6 @@ metadata:
   threshold_unit: currency-CAD
   amount_unit: currency-CAD
   period: year
-  name: canada_training_credit_income_thresholds
   label: Canada Training Credit Income Thresholds
   reference:
     - title: Government of Canada - Canada Training Credit

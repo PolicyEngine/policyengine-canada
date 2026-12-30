@@ -6,7 +6,6 @@ values:
 metadata:
   unit: /1
   period: year
-  name: climate_action_rural_supplement
   label: Climate action rural supplement
   reference:
     - title: Government of Canada - Climate action incentive payment

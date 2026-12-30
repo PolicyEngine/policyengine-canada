@@ -14,7 +14,6 @@ brackets:
 
 metadata:
   unit: year
-  name: gst_credit_reduction_threshold
   label: Proportion of above-threshold income to reduce from the credit value. 
   reference:
     - title: Government of Canada - GST/HST Credit

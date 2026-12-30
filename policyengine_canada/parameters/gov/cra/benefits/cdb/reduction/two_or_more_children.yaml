@@ -21,7 +21,6 @@ metadata:
   type: marginal_rate
   rate_unit: /1
   threshold_unit: currency-CAD
-  name: child_disability_benefit_one_child_reduction
   label: Child Disability Benefit one child reduction
   reference:
     - title: Government of Canada - Child disability benefit (CDB)

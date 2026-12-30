@@ -3,7 +3,6 @@ values:
   2021-12-31: 18
 metadata:
   unit: year
-  name: disability_credit_child_supplement_ineligible_age
   label: disability credit child supplement ineligible age
   reference:
     - title: Government of Canada - Disability tax credit

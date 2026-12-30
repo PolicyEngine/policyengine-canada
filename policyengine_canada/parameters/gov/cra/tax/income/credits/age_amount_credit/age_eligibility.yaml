@@ -3,7 +3,6 @@ values:
   2021-12-31: 65
 metadata:
   unit: year
-  name: age_amount_credit_age_eligibility
   label: Age amount credit age eligibility
   reference:
   - title: Government of Canada - Canada Age Amount Credit

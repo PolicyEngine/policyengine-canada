@@ -8,7 +8,6 @@ values:
 metadata:
   unit: currency-CAD
   period: year
-  name: disability_credit_base
   label: disability credit base
   reference:
     - title: CRA Federal Worksheet 5000-D1 (2021) - Disability amount ($8,662)
