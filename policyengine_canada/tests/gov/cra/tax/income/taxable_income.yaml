@@ -1,0 +1,57 @@
+- name: Ontario parent claims child care once at the annual limit
+  period: 2024
+  input:
+    people:
+      parent:
+        employment_income: 50_000
+      child:
+        age: 5
+        is_dependant: true
+        childcare_expense: 10_000
+    households:
+      household:
+        members: [parent, child]
+        province_code: ONT
+  output:
+    child_care_expense_deduction_person: [8_000, 0]
+    individual_net_income: [42_000, 0]
+    income_tax_before_credits: [6_300, 0]
+    taxable_income: [42_000, 0]
+
+- name: Ontario parent without child care expenses
+  period: 2024
+  input:
+    people:
+      parent:
+        employment_income: 50_000
+      child:
+        age: 5
+        is_dependant: true
+    households:
+      household:
+        members: [parent, child]
+        province_code: ONT
+  output:
+    income_tax_before_credits: [7_500, 0]
+    taxable_income: [50_000, 0]
+
+- name: Forces deduction applies after child care
+  period: 2024
+  input:
+    employment_income: 40_000
+    child_care_expense_deduction_person: 1_000
+    canadian_armed_forces_and_personnel_deduction: 2_000
+  output:
+    individual_net_income: 39_000
+    deductions_from_net_income: 2_000
+    taxable_income: 37_000
+    income_tax_before_credits: 5_550
+
+- name: Taxable income cannot fall below zero
+  period: 2024
+  input:
+    individual_net_income: 500
+    canadian_armed_forces_and_personnel_deduction: 600
+  output:
+    taxable_income: 0
+    income_tax_before_credits: 0

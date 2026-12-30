@@ -10,6 +10,6 @@ class income_tax_before_credits(Variable):
     definition_period = YEAR
 
     def formula(person, period, parameters):
-        income = person("individual_net_income", period)
+        income = person("taxable_income", period)
         gov = parameters(period).gov.cra.tax.income
         return gov.income_tax_schedule.calc(income)
