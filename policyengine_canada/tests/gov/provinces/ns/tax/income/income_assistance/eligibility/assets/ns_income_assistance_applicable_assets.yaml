@@ -1,0 +1,78 @@
+- name: A single person's exempt vehicle leaves assets at the limit
+  period: 2023
+  input:
+    province_code: NS
+    household_size: 1
+    household_liquid_assets: 2_000
+    real_and_personal_property: 1
+    ns_income_assistance_exempt_property: 1
+  output:
+    ns_income_assistance_applicable_assets: 2_000
+    ns_income_assistance_asset_eligibility: true
+
+- name: A single person's countable property puts assets over the limit
+  period: 2023
+  input:
+    province_code: NS
+    household_size: 1
+    household_liquid_assets: 2_000
+    real_and_personal_property: 1
+  output:
+    ns_income_assistance_applicable_assets: 2_001
+    ns_income_assistance_asset_eligibility: false
+
+- name: Two people with exempt property remain at the limit
+  period: 2023
+  input:
+    province_code: NS
+    household_size: 2
+    household_liquid_assets: 4_000
+    real_and_personal_property: 1
+    ns_income_assistance_exempt_property: 1
+  output:
+    ns_income_assistance_applicable_assets: 4_000
+    ns_income_assistance_asset_eligibility: true
+
+- name: Two people with countable property exceed the limit
+  period: 2023
+  input:
+    province_code: NS
+    household_size: 2
+    household_liquid_assets: 4_000
+    real_and_personal_property: 1
+  output:
+    ns_income_assistance_applicable_assets: 4_001
+    ns_income_assistance_asset_eligibility: false
+
+- name: Excess property exemption cannot reduce cash
+  period: 2023
+  input:
+    province_code: NS
+    household_liquid_assets: 100
+    real_and_personal_property: 10
+    ns_income_assistance_exempt_property: 20
+  output:
+    ns_income_assistance_applicable_assets: 100
+
+- name: Excess liquid exemption cannot reduce countable property
+  period: 2023
+  input:
+    province_code: NS
+    household_liquid_assets: 10
+    ns_income_assistance_exempt_liquid_assets: 20
+    real_and_personal_property: 100
+    ns_income_assistance_exempt_property: 30
+  output:
+    ns_income_assistance_applicable_assets: 70
+
+- name: Exemptions cannot make applicable assets negative
+  period: 2023
+  input:
+    province_code: NS
+    household_liquid_assets: 10
+    ns_income_assistance_exempt_liquid_assets: 11
+    real_and_personal_property: 20
+    ns_income_assistance_exempt_property: 21
+  output:
+    ns_income_assistance_applicable_assets: 0
+    ns_income_assistance_asset_eligibility: true

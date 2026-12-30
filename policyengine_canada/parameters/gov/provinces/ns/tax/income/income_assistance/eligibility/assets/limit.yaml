@@ -1,4 +1,4 @@
-description: Nova Scotia limits its Income Assistance program to households with assets valued at less than this amount, based on household size.
+description: Nova Scotia allows households to have applicable assets up to and including this amount for Income Assistance, based on household size.
 brackets:
   - threshold:
       2021-01-01: 0
