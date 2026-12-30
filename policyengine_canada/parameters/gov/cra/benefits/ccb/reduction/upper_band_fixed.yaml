@@ -1,0 +1,26 @@
+description: Fixed Canada Child Benefit reduction above the second income threshold by number of eligible children.
+brackets:
+  - threshold:
+      2025-07-01: 1
+    amount:
+      2025-07-01: 3_061
+  - threshold:
+      2025-07-01: 2
+    amount:
+      2025-07-01: 5_904
+  - threshold:
+      2025-07-01: 3
+    amount:
+      2025-07-01: 8_310
+  - threshold:
+      2025-07-01: 4
+    amount:
+      2025-07-01: 10_059
+metadata:
+  type: single_amount
+  amount_unit: currency-CAD
+  period: year
+  label: Canada Child Benefit fixed upper-band reduction
+  reference:
+    - title: CRA Canada child benefit calculation sheet, July 2025 to June 2026, Step 2, line 11
+      href: https://www.canada.ca/content/dam/cra-arc/serv-info/benefits/ccb24byclc-e.pdf

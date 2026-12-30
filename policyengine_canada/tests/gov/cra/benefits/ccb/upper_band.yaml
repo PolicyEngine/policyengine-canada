@@ -1,0 +1,42 @@
+- name: CCB at $100,000 for one to four children under six, full custody
+  period: 2026
+  absolute_error_margin: 0.002
+  input:
+    people:
+      a: &child
+        age: 4
+        full_custody: true
+      b: *child
+      c: *child
+      d: *child
+      e: *child
+      f: *child
+      g: *child
+      h: *child
+      i: *child
+      j: *child
+    households:
+      one:
+        members: [a]
+        adjusted_family_net_income: 100_000
+      two:
+        members: [b, c]
+        adjusted_family_net_income: 100_000
+      three:
+        members: [d, e, f]
+        adjusted_family_net_income: 100_000
+      four:
+        members: [g, h, i, j]
+        adjusted_family_net_income: 100_000
+  output:
+    child_benefit: [4_335.104, 9_019.654, 14_178.76, 20_145.09]
+
+- name: One child at the upper threshold, one dollar above, and at zero benefit
+  period: 2026
+  absolute_error_margin: 0.001
+  input:
+    adjusted_family_net_income: [81_222, 81_223, 300_000]
+    child_benefit_eligible_children: [1, 1, 1]
+    child_benefit_base: [7_997, 7_997, 7_997]
+  output:
+    child_benefit: [4_935.55, 4_935.968, 0]

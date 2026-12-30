@@ -15,15 +15,29 @@ class child_benefit_reduction(Variable):
         income = household("adjusted_family_net_income", period)
         children = household("child_benefit_eligible_children", period)
         p = parameters(period).gov.cra.benefits.ccb.reduction
+        fixed = p.upper_band_fixed
+        amount = fixed.calc(children) if fixed.amounts else None
+
+        def reduction(schedule):
+            # Earlier schedules have no published fixed amount in the model.
+            if amount is None:
+                return schedule.calc(income)
+            excess = income - schedule.thresholds[-1]
+            return where(
+                excess > 0,
+                amount + schedule.rates[-1] * excess,
+                schedule.calc(income),
+            )
+
         return select(
             # Conditions.
             [children == 1, children == 2, children == 3, children > 3],
             # Results.
             [
-                p.one_child.calc(income),
-                p.two_children.calc(income),
-                p.three_children.calc(income),
-                p.four_or_more_children.calc(income),
+                reduction(p.one_child),
+                reduction(p.two_children),
+                reduction(p.three_children),
+                reduction(p.four_or_more_children),
             ],
             default=0,
         )
