@@ -6,6 +6,8 @@ metadata:
   name: ab_income_tax_rate
   label: Alberta income tax rates 
   reference:
+    - title: Alberta tax overview - Personal income tax rates for 2025 and 2026
+      href: https://www.alberta.ca/taxes-levies-overview
     - title: Government of Canada - Canadian income tax rates for individuals current and previous years
       href: https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html
 brackets:
@@ -13,20 +15,34 @@ brackets:
       2022-01-01: 0
     rate:
       2022-01-01: 0.1
+      2025-01-01: 0.08
+  - threshold:
+      2025-01-01: 60_000
+      2026-01-01: 61_200
+    rate:
+      2025-01-01: 0.1
   - threshold:
       2022-01-01: 131_220
+      2025-01-01: 151_234
+      2026-01-01: 154_259
     rate:
       2022-01-01: 0.12  
   - threshold:
       2022-01-01: 157_464
+      2025-01-01: 181_481
+      2026-01-01: 185_111
     rate:
       2022-01-01: 0.13
   - threshold:
       2022-01-01: 209_952
+      2025-01-01: 241_974
+      2026-01-01: 246_813
     rate:
       2022-01-01: 0.14
   - threshold:
       2022-01-01: 314_928
+      2025-01-01: 362_961
+      2026-01-01: 370_220
     rate:
       2022-01-01: 0.15
 

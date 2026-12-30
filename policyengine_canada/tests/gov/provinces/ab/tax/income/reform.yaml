@@ -1,0 +1,45 @@
+- name: Alberta 2025 gross tax at each threshold and one dollar above
+  period: 2025
+  absolute_error_margin: 0.01
+  input:
+    people:
+      a: {ab_taxable_income: 60_000}
+      b: {ab_taxable_income: 60_001}
+      c: {ab_taxable_income: 151_234}
+      d: {ab_taxable_income: 151_235}
+      e: {ab_taxable_income: 181_481}
+      f: {ab_taxable_income: 181_482}
+      g: {ab_taxable_income: 241_974}
+      h: {ab_taxable_income: 241_975}
+      i: {ab_taxable_income: 362_961}
+      j: {ab_taxable_income: 362_962}
+    household:
+      province_code: AB
+      members: [a, b, c, d, e, f, g, h, i, j]
+  output:
+    ab_income_tax_before_credits: [4800, 4800.10, 13923.40, 13923.52, 17553.04, 17553.17, 25417.13, 25417.27, 42355.31, 42355.46]
+
+- name: Alberta 2026 indexed thresholds
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    people:
+      a: {ab_taxable_income: 61_201}
+      b: {ab_taxable_income: 154_260}
+      c: {ab_taxable_income: 185_112}
+      d: {ab_taxable_income: 246_814}
+      e: {ab_taxable_income: 370_221}
+    household:
+      province_code: AB
+      members: [a, b, c, d, e]
+  output:
+    ab_income_tax_before_credits: [4896.10, 14202.02, 17904.27, 25925.54, 43202.53]
+
+- name: Household tax includes Alberta liability once
+  period: 2025
+  input:
+    province_code: AB
+    income_tax_before_refundable_credits: 0
+    ab_income_tax_before_refundable_credits: 100
+  output:
+    household_income_tax_before_refundable_credits: 100
