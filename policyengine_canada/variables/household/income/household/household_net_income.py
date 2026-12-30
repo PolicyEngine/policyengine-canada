@@ -7,5 +7,5 @@ class household_net_income(Variable):
     label = "net income"
     unit = CAD
     definition_period = YEAR
-    adds = ["market_income", "refundable_tax_credits", "benefits"]
+    adds = ["market_income", "household_refundable_tax_credits", "benefits"]
     subtracts = ["household_income_tax_before_refundable_credits"]

@@ -1,0 +1,35 @@
+- name: British Columbia climate credit reaches a zero earner
+  period: 2023
+  input:
+    province_code: BC
+    age: 40
+    employment_income: 0
+  output:
+    bc_refundable_credits: 193.50
+    household_net_income: 193.50
+
+- name: British Columbia disability amount is not refunded
+  period: 2023
+  input:
+    province_code: BC
+    age: 40
+    employment_income: 0
+    is_disabled: true
+  output:
+    bc_disability_credit: 8_986
+    bc_refundable_credits: 193.50
+    household_refundable_tax_credits: 193.50
+    household_net_income: 193.50
+
+- name: Ontario and federal refunds each enter income once
+  period: 2023
+  input:
+    province_code: ONT
+    market_income: 0
+    benefits: 0
+    household_income_tax_before_refundable_credits: 0
+    refundable_tax_credits: 559
+    on_refundable_credits: 690
+  output:
+    household_refundable_tax_credits: 1_249
+    household_net_income: 1_249
