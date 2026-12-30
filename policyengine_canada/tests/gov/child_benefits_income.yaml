@@ -1,0 +1,126 @@
+- name: Alberta child and family benefit enters income once
+  period: 2023
+  input:
+    people: &family
+      parent:
+        age: 40
+        is_head: true
+      child:
+        age: 7
+        is_head: false
+        is_spouse: false
+    household: &base
+      members: [parent, child]
+      province_code: AB
+      child_benefit: 0
+      refundable_tax_credits: 0
+  output:
+    alberta_child_and_family_benefit: 1_410
+    benefits: 1_410
+    household_net_income: 1_410
+
+- name: Nova Scotia child benefit enters income once
+  period: 2023
+  input:
+    people: *family
+    household:
+      <<: *base
+      province_code: NS
+  output:
+    ns_child_benefit: 1_275
+    benefits: 1_275
+    household_net_income: 1_275
+
+- name: Nunavut child benefit enters income once
+  period: 2023
+  input:
+    people: *family
+    household:
+      <<: *base
+      province_code: NU
+  output:
+    nu_child_benefit: 330
+    benefits: 330
+    household_net_income: 330
+
+- name: Child benefits are zero outside their jurisdictions
+  period: 2023
+  input:
+    people: *family
+    household:
+      <<: *base
+      province_code: MB
+  output:
+    ab_benefits: 0
+    ns_benefits: 0
+    nu_benefits: 0
+    yt_child_benefit: 0
+    yt_government_carbon_price_rebate: 0
+    bc_family_benefit: 0
+    nb_child_benefit: 0
+    on_child_benefit: 0
+    benefits: 0
+
+- name: Yukon one child at 1,000 above the reduction threshold
+  period: 2023
+  input:
+    people: *family
+    household: &yukon
+      <<: *base
+      province_code: YT
+      adjusted_family_net_income: 36_000
+      yt_government_carbon_price_rebate: 0
+  output:
+    yt_child_benefit: 795
+    benefits: 795
+    household_net_income: 795
+
+- name: Yukon additional 100 in the base reaches net income
+  period: 2023
+  input:
+    people: *family
+    household:
+      <<: *yukon
+      yt_child_benefit_base: 920
+  output:
+    yt_child_benefit: 895
+    benefits: 895
+    household_net_income: 895
+
+- name: British Columbia family benefit enters benefits once
+  period: 2023
+  input:
+    people: *family
+    household:
+      <<: *base
+      province_code: BC
+      household_refundable_tax_credits: 0
+  output:
+    bc_family_benefit: 1_599.96
+    benefits: 1_599.96
+    household_net_income: 1_599.96
+
+- name: New Brunswick child benefit enters benefits once
+  period: 2023
+  input:
+    people: *family
+    household:
+      <<: *base
+      province_code: NB
+  output:
+    nb_child_benefit: 250
+    benefits: 250
+    household_net_income: 250
+
+- name: Ontario child benefit enters benefits once
+  period: 2023
+  input:
+    people: *family
+    household:
+      <<: *base
+      province_code: ONT
+      household_refundable_tax_credits: 0
+  output:
+    on_child_benefit: 754.50
+    benefits: 754.50
+    household_net_income: 754.50

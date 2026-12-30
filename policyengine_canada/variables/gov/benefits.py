@@ -13,6 +13,12 @@ class benefits(Variable):
         "canada_workers_benefit",
         "dental_benefit",
         "oas_net",
+        # Alberta programs.
+        "ab_benefits",
+        # Nova Scotia programs.
+        "ns_benefits",
+        # Nunavut programs.
+        "nu_benefits",
         # Ontario programs.
         "on_benefits",
         # British Columbia programs.

@@ -8,4 +8,4 @@ class nu_benefits(Variable):
     unit = CAD
     definition_period = YEAR
     defined_for = ProvinceCode.NU
-    adds = "gov.provinces.nu.benefits.benefits"
+    adds = "gov.provinces.nu.tax.benefits.benefits"
