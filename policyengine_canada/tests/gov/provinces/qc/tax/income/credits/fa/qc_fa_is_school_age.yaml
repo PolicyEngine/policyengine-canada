@@ -1,0 +1,47 @@
+- name: Quebec school supplies age limits depend on disability at 17
+  period: 2023
+  input:
+    people:
+      age3:
+        age: 3
+        full_custody: true
+      age4:
+        age: 4
+        full_custody: true
+      age16:
+        age: 16
+        full_custody: true
+      age17:
+        age: 17
+        is_disabled: false
+        full_custody: true
+      disabled17:
+        age: 17
+        is_disabled: true
+        full_custody: true
+      age18:
+        age: 18
+        full_custody: true
+    household:
+      members: [age3, age4, age16, age17, disabled17, age18]
+      province_code: QC
+  output:
+    qc_fa_is_school_age: [false, true, true, false, true, false]
+    qc_fa_supplement: 2_961
+
+- name: Quebec school supplies age eligibility ends at 18 even with a disability
+  period: 2023
+  input:
+    province_code: QC
+    age: 18
+    is_disabled: true
+  output:
+    qc_fa_is_school_age: false
+
+- name: Quebec school supplies eligibility does not apply outside Quebec
+  period: 2023
+  input:
+    province_code: ONT
+    age: 10
+  output:
+    qc_fa_is_school_age: false

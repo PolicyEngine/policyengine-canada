@@ -25,12 +25,7 @@ class qc_fa_supplement(Variable):
         )
 
         # Supplement for the Purchase of School Supplies
-        age = person("age", period)
-        supplement_school_supplies = where(
-            handicapped,
-            p.supplement.school_supplies.handicapped_child.calc(age),
-            p.supplement.school_supplies.non_handicapped_child.calc(age),
-        )
+        supplement_school_supplies = person("qc_fa_school_supplies_amount", period)
 
         # Supplement for Handicapped Children Requiring Exceptional Care
         handicapped_tier1 = person("qc_fa_exceptional_care_tier1", period)
