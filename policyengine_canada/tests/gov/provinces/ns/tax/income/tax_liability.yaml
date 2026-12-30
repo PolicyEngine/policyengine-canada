@@ -1,0 +1,76 @@
+- name: Disability amount reduces tax at the first provincial rate
+  period: 2023
+  input:
+    province_code: NS
+    ns_taxable_income: 29_589
+    is_disabled: true
+  output:
+    ns_income_tax_before_refundable_credits: 1_955.5992
+    ns_non_refundable_credits: 645.2739
+
+- name: No disability or pension and no offset for household poverty payment
+  period: 2023
+  input:
+    province_code: NS
+    ns_taxable_income: 29_589
+    is_disabled: false
+    ns_poverty_reduction_credit: 100
+  output:
+    ns_non_refundable_credits: 0
+    ns_income_tax_before_refundable_credits: 2_600.8731
+
+- name: Annual pension credit works in 2022
+  period: 2022
+  input:
+    province_code: NS
+    ns_taxable_income: 10_000
+    pension_and_savings_plan_income: 1_000
+  output:
+    ns_non_refundable_credits: 87.90
+    ns_income_tax_before_refundable_credits: 791.10
+
+- name: Disability credit cannot create negative liability
+  period: 2022
+  input:
+    province_code: NS
+    ns_taxable_income: 1_000
+    is_disabled: true
+  output:
+    ns_income_tax_before_refundable_credits: 0
+
+- name: Household includes Nova Scotia tax exactly once
+  period: 2023
+  input:
+    province_code: NS
+    income_tax_before_refundable_credits: 0
+    ns_income_tax_before_refundable_credits: 100
+  output:
+    household_income_tax_before_refundable_credits: 100
+
+- name: Age tax credit is already a tax amount at year end
+  period: 2022
+  input:
+    province_code: NS
+    age: 65
+    ns_taxable_income: 20_000
+  output:
+    ns_income_tax_before_refundable_credits: 758
+
+- name: Cap pension income and floor each person's tax before summing
+  period: 2023
+  input:
+    people:
+      first:
+        ns_taxable_income: 1_000
+        is_disabled: true
+        income_tax_before_refundable_credits: 0
+      second:
+        ns_taxable_income: 10_000
+        pension_and_savings_plan_income: 1_180
+        income_tax_before_refundable_credits: 100
+    household:
+      members: [first, second]
+      province_code: NS
+  output:
+    ns_income_tax_before_refundable_credits: [0, 775.8933]
+    household_income_tax_before_refundable_credits: 875.8933

@@ -1,9 +1,9 @@
-description: Nova Scotia provides the following non-refundable tax credits.
+description: Nova Scotia converts these amounts to credits at the lowest provincial rate.
 values:
   2022-01-01:
-    - ns_poverty_reduction_credit
     - ns_disability_amount
+    - ns_pension_income_amount
 metadata:
   unit: list
   period: year
-  label: Nova Scotia non-refundable tax credits
+  label: Nova Scotia non-refundable credit bases

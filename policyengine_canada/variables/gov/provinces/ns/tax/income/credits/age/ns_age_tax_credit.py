@@ -11,7 +11,8 @@ class ns_age_tax_credit(Variable):
     def formula(person, period, parameters):
         age = person("age", period)
         income = person("ns_taxable_income", period)
-        p = parameters(period).gov.provinces.ns.tax.income.credits.age
+        # The annual credit parameters first take effect on December 31.
+        p = parameters(period.stop).gov.provinces.ns.tax.income.credits.age
         eligibility = (age >= p.age_eligibility) & (income < p.income_eligibility)
 
         return eligibility * p.amount

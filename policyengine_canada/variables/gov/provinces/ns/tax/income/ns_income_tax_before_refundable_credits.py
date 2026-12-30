@@ -8,5 +8,9 @@ class ns_income_tax_before_refundable_credits(Variable):
     unit = CAD
     definition_period = YEAR
     reference = "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html"
-    adds = ["ns_income_tax_before_non_refundable_credits"]
     defined_for = ProvinceCode.NS
+
+    def formula(person, period, parameters):
+        gross = person("ns_income_tax_before_non_refundable_credits", period)
+        credits = person("ns_non_refundable_credits", period)
+        return max_(gross - credits, 0)
