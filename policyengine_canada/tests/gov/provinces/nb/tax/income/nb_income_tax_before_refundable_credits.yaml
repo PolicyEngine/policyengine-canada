@@ -1,0 +1,70 @@
+- name: A parent and a six-year-old receive one capped reduction
+  period: 2022
+  absolute_error_margin: 0.005
+  input:
+    people:
+      parent:
+        is_head: true
+        age: 35
+        employment_income: 20_000
+        income_tax_before_refundable_credits: 100
+      child:
+        age: 6
+        income_tax_before_refundable_credits: 0
+    households:
+      family:
+        members: [parent, child]
+        province_code: NB
+  output:
+    nb_low_income_tax_reduction_base: 1_402
+    nb_low_income_tax_reduction: 1_377.31
+    nb_income_tax_before_refundable_credits: [502.69, 0]
+    household_income_tax_before_refundable_credits: 602.69
+
+- name: Only the unused reduction transfers to the spouse
+  period: 2022
+  absolute_error_margin: 0.005
+  input:
+    people:
+      head:
+        is_head: true
+        employment_income: 10_000
+      partner:
+        is_spouse: true
+        employment_income: 10_000
+    households:
+      couple:
+        members: [head, partner]
+        province_code: NB
+  output:
+    nb_low_income_tax_reduction_base: 1_402
+    nb_low_income_tax_reduction: 1_377.31
+    nb_income_tax_before_refundable_credits: [0, 502.69]
+
+- name: Single adult pays provincial tax after the reduction
+  period: 2022
+  absolute_error_margin: 0.005
+  input:
+    province_code: NB
+    is_head: true
+    employment_income: 20_000
+  output:
+    nb_income_tax_before_refundable_credits: 1_203.69
+
+- name: A dependant at the age limit neither increases nor uses the reduction
+  period: 2022
+  input:
+    people:
+      parent:
+        is_head: true
+        employment_income: 5_000
+      dependant:
+        age: 18
+        employment_income: 5_000
+    households:
+      family:
+        members: [parent, dependant]
+        province_code: NB
+  output:
+    nb_low_income_tax_reduction_base: 701
+    nb_income_tax_before_refundable_credits: [0, 470]

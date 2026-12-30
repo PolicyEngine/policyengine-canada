@@ -8,8 +8,14 @@ class household_income_tax_before_refundable_credits(Variable):
     documentation = "Total tax liability before refundable credits."
     unit = CAD
     definition_period = YEAR
-    adds = [
-        "income_tax_before_refundable_credits",  # Federal.
-        "on_income_tax_before_refundable_credits",  # Ontario.
-        "bc_income_tax_before_refundable_credits",  # British Columbia.
-    ]
+
+    def formula(household, period, parameters):
+        taxes = [
+            "income_tax_before_refundable_credits",
+            "on_income_tax_before_refundable_credits",
+            "bc_income_tax_before_refundable_credits",
+        ]
+        # The New Brunswick tax schedule starts in 2022.
+        if period.start.year >= 2022:
+            taxes.append("nb_income_tax_before_refundable_credits")
+        return add(household, period, taxes)
