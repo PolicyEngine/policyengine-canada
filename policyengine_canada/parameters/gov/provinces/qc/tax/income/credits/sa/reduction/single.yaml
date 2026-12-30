@@ -5,6 +5,8 @@ metadata:
   rate_unit: /1
   label: Quebec senior assistance tax credit reduction for seniors with noneligible spouse or no spouse
   reference:
+    - title: Québec Finance - Personal income tax parameters for 2025, Table 3
+      href: https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2025.pdf
     - title: Revenu Quebec - Amount of the Senior Assistance Tax Credit
       href: https://www.revenuquebec.ca/en/citizens/tax-credits/senior-assistance-tax-credit/amount-of-the-credit/
 brackets:
@@ -14,6 +16,10 @@ brackets:
       2022-01-01: 0 # no reduction when income under $39,350
   - threshold:
       2022-01-01: 24_195
+      2024-01-01: 27_065
+      2025-01-01: 27_835
     rate:
       2022-01-01: 0.05 # The credit is reduced by 5% of your income over $39,350
+      2024-01-01: 0.0531
+      2025-01-01: 0.054
 

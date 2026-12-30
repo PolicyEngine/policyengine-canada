@@ -6,6 +6,8 @@ brackets:
       2023-01-01: 0
   - amount:
       2023-01-01: 115
+      2024-01-01: 121
+      2025-01-01: 124
     threshold:
       2023-01-01: 4
   - amount:
@@ -18,6 +20,8 @@ metadata:
   amount_unit: currency-CAD
   label: Quebec family allowance school supplies amount
   reference:
+    - title: Québec Finance - Personal income tax parameters for 2025, Table 3
+      href: https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2025.pdf
     - title: Retraite Québec - Amounts and payment of Family Allowance
       href: https://www.rrq.gouv.qc.ca/en/programmes/soutien_enfants/paiement/Pages/montant.aspx
     - title: Retraite Québec - Supplement for the Purchase of School Supplies

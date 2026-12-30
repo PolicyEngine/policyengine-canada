@@ -1,11 +1,15 @@
 description: Quebec provides a work premium credit up to this amount to eligible singles living alone.
 values:
   2022-01-01: 1_025.21
+  2024-01-01: 1_152.34
+  2025-01-01: 1_185.52
 metadata:
   unit: currency-CAD
   period: year
   label: Quebec maximum work premium amount for individual living alone
   reference:
+    - title: Québec Finance - Personal income tax parameters for 2025, Table 3
+      href: https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2025.pdf
     - title: Revenu Quebec - Amount of the Work Premium Tax Credit
       href: https://www.revenuquebec.ca/en/citizens/tax-credits/work-premium-tax-credits/tax-credit-amounts/
     - title: Parameters of the Personal Income Tax System for 2022 - Table 3

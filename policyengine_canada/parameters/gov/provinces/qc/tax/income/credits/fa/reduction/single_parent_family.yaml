@@ -5,6 +5,8 @@ metadata:
   rate_unit: /1
   label: Quebec family allowance tax credit reduction for single parent family
   reference:
+    - title: Québec Finance - Personal income tax parameters for 2025, Table 3
+      href: https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2025.pdf
     - title: Quebec I-3 - Taxation Act, Part I, Book IX, Title III, Chapter III.1, DIVISION II.11.2, 1029.8.61.18. (a)
       href: https://www.legisquebec.gouv.qc.ca/en/document/cs/I-3?langCont=en#ga:l_i-gb:l_ix-gc:l_iii-gd:l_iii_1-ge:l_ii_11_2-h1
     - title: Quebec I-3 - Taxation Act, Part I, Book IX, Title III, Chapter III.1, DIVISION II.11.2, 1029.8.61.22.1.
@@ -17,5 +19,7 @@ brackets:
       2023-01-01: 0 # no reduction when income under $40,168
   - threshold:
       2023-01-01: 40_168
+      2024-01-01: 42_136
+      2025-01-01: 43_280
     rate:
       2023-01-01: 0.04

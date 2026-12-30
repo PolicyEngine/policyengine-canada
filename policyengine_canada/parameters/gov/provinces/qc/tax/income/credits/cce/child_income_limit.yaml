@@ -1,9 +1,13 @@
 description: Quebec limits its childcare expense credit to children of the filer or child dependents with income below this amount.
 values:
   2022-01-01: 11_081
+  2024-01-01: 13_280
+  2025-01-01: 13_658
 metadata:
   unit: currency-CAD
   label: Quebec childcare expense credit child income limit 
   reference:
+    - title: Québec Finance - Personal income tax parameters for 2025, Table 3
+      href: https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2025.pdf
     - title: Revenu Quebec - Requirements for the Tax Credit for Children Expenses
       href: https://www.revenuquebec.ca/en/citizens/tax-credits/tax-credit-for-childcare-expenses/requirements/ 

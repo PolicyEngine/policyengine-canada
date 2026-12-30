@@ -1,11 +1,15 @@
 description: Quebec provides this Basic Personal Amount.
 values:
   2022-01-01: 16_143
+  2024-01-01: 18_056
+  2025-01-01: 18_571
 metadata:
   unit: currency-CAD
   period: year
   label: Quebec Basic Personal Amount
   reference:
+    - title: Québec Finance - Personal income tax parameters for 2025, Table 3
+      href: https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2025.pdf
     - title: Quebec 2022 Income Tax Return - Non-refundable tax credits - Line 350
       href: https://www.revenuquebec.ca/documents/en/formulaires/tp/2022-12/TP-1.D-V%282022-12%29.pdf#page=3
     - title: Revenu Quebec – Basic Personal Amount (Line 350)

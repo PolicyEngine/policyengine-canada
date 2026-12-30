@@ -1,0 +1,138 @@
+- name: Quebec single parent with an eight-year-old before indexation
+  period: 2023
+  input: &single_parent
+    province_code: QC
+    qc_fa_eligibility: true
+    is_married: false
+    age: 8
+    full_custody: true
+    adjusted_family_net_income: 0
+  output:
+    qc_fa_payment: 3_758
+    qc_fa_supplement: 115
+    qc_fa_credit: 3_873
+
+- name: Quebec single parent with an eight-year-old in 2024
+  period: 2024
+  input: *single_parent
+  output:
+    qc_fa_payment: 3_949
+    qc_fa_supplement: 121
+    qc_fa_credit: 4_070
+    qc_basic_personal_amount: 18_056
+
+- name: Quebec single parent with an eight-year-old in 2025
+  period: 2025
+  input: *single_parent
+  output:
+    qc_fa_payment: 4_061
+    qc_fa_supplement: 124
+    qc_fa_credit: 4_185
+    qc_basic_personal_amount: 18_571
+
+- name: Quebec couple $100 above the 2024 threshold with shared custody and level 1 care
+  period: 2024
+  input:
+    <<: *single_parent
+    is_married: true
+    adjusted_family_net_income: 57_922
+    full_custody: false
+    is_disabled: true
+    qc_fa_exceptional_care_tier1: true
+  output:
+    qc_fa_payment: 1_457.50
+    qc_fa_supplement: 8_382.50 # (121 + 12 * (229 + 1158)) / 2
+
+- name: Quebec single parent $100 above the 2025 threshold with level 2 care
+  period: 2025
+  input:
+    <<: *single_parent
+    adjusted_family_net_income: 43_380
+    is_disabled: true
+    qc_fa_exceptional_care_tier2: true
+  output:
+    qc_fa_payment: 4_057
+    qc_fa_supplement: 12_460 # 124 + 12 * (236 + 792)
+
+- name: Quebec single parent receives the 2024 minimum
+  period: 2024
+  input:
+    <<: *single_parent
+    adjusted_family_net_income: 150_000
+  output:
+    qc_fa_payment: 1_572
+
+- name: Quebec single parent receives the 2025 minimum
+  period: 2025
+  input:
+    <<: *single_parent
+    adjusted_family_net_income: 150_000
+  output:
+    qc_fa_payment: 1_617
+
+- name: Quebec single senior $1,000 above the 2024 threshold
+  period: 2024
+  input:
+    province_code: QC
+    qc_sa_single: true
+    adjusted_family_net_income: 28_065
+  output:
+    qc_sa_tax_credit: 1_946.90
+
+- name: Quebec couple with two eligible seniors $1,000 above the 2025 threshold
+  period: 2025
+  input:
+    province_code: QC
+    qc_sa_married_both_eligible: true
+    adjusted_family_net_income: 46_270
+  output:
+    qc_sa_tax_credit: 3_946
+
+- name: Quebec childcare expense ceiling for a six-year-old in 2024
+  period: 2024
+  input:
+    province_code: QC
+    age: 6
+    childcare_expense: 20_000
+    adjusted_family_net_income: 0
+  output:
+    qc_cce_nondisabled_child_tax_credit: 9_309.30
+
+- name: Quebec childcare expense ceiling for a disabled dependant at the 2025 income limit
+  period: 2025
+  input:
+    province_code: QC
+    is_child_of_filer: false
+    is_dependant: true
+    individual_net_income: 13_658
+    is_disabled: true
+    childcare_expense: 20_000
+    adjusted_family_net_income: 0
+  output:
+    qc_cce_disabled_child_tax_credit: 13_104
+
+- name: Quebec single parent work premiums at the 2024 general threshold
+  period: 2024
+  input:
+    province_code: QC
+    qc_general_work_premium_eligible: true
+    qc_adapted_work_premium_eligible: true
+    count_children: 1
+    is_married: false
+    adjusted_family_net_income: 12_334
+  output:
+    qc_general_work_premium_amount: 2_980.20
+    qc_adapted_work_premium_amount: 4_044.50
+
+- name: Quebec couple with children $100 above the 2025 adapted threshold
+  period: 2025
+  input:
+    province_code: QC
+    qc_general_work_premium_eligible: true
+    qc_adapted_work_premium_eligible: true
+    count_children: 1
+    is_married: true
+    adjusted_family_net_income: 27_046
+  output:
+    qc_general_work_premium_amount: 3_232.30
+    qc_adapted_work_premium_amount: 5_139.20

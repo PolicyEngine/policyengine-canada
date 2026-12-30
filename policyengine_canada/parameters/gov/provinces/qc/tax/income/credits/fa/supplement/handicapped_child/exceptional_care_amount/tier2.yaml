@@ -1,10 +1,14 @@
 description: Quebec provides this amount in its family allowance tax credit for each disabled child with exceptional care tier 2.
 values:
   2023-01-01: 8_796
+  2024-01-01: 9_240 # 770 per month
+  2025-01-01: 9_504 # 792 per month
 metadata:
   unit: currency-CAD
   label: Quebec family allowance tax credit tier 2 exceptional care disabled child base amount 
   reference:
+    - title: Québec Finance - Personal income tax parameters for 2025, Table 3
+      href: https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2025.pdf
     - title: Retraite Québec - Retraite Québec
       href: https://www.rrq.gouv.qc.ca/en/enfants/enfant_handicape/Pages/enfant_handicape.aspx
     - title: Quebec I-3 - Taxation Act, Part I, Book IX, Title III, Chapter III.1, DIVISION II.11.2, 1029.8.61.18. (c)ii

@@ -1,11 +1,15 @@
 description: Quebec provides the adapted premium credit up to this amount to eligible couples without children.
 values:
   2022-01-01: 3_075.78
+  2024-01-01: 3_414.96
+  2025-01-01: 3_501.46
 metadata:
   unit: currency-CAD
   period: year
   label: Quebec maximum adapted work premium amount for couple without children
   reference:
+    - title: Québec Finance - Personal income tax parameters for 2025, Table 3
+      href: https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2025.pdf
     - title: Revenu Quebec - Amount of the Work Premium Tax Credit
       href: https://www.revenuquebec.ca/en/citizens/tax-credits/work-premium-tax-credits/tax-credit-amounts/
     - title: Parameters of the Personal Income Tax System for 2022 - Table 3
