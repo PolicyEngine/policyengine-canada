@@ -1,0 +1,26 @@
+- name: Child care reduces net income and federal tax
+  period: 2023
+  input:
+    employment_income: 40_000
+    child_care_expense_deduction_person: 1_000
+  output:
+    deductions_from_total_to_net_income: 1_000
+    individual_net_income: 39_000
+    income_tax_before_credits: 5_850
+
+- name: No child care leaves federal tax unchanged
+  period: 2023
+  input:
+    employment_income: 40_000
+  output:
+    individual_net_income: 40_000
+    income_tax_before_credits: 6_000
+
+- name: Deductions equal to total income leave no tax
+  period: 2023
+  input:
+    employment_income: 1_000
+    deductions_from_total_to_net_income: 1_000
+  output:
+    individual_net_income: 0
+    income_tax_before_credits: 0

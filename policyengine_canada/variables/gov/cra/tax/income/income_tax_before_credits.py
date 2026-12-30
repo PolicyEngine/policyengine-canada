@@ -6,10 +6,10 @@ class income_tax_before_credits(Variable):
     entity = Person
     label = "Income tax before non-refundable tax credits"
     unit = CAD
-    documentation = "Example income tax regime"
+    documentation = "Federal income tax before non-refundable credits."
     definition_period = YEAR
 
     def formula(person, period, parameters):
-        income = person("total_individual_pre_tax_income", period)
+        income = person("individual_net_income", period)
         gov = parameters(period).gov.cra.tax.income
         return gov.income_tax_schedule.calc(income)

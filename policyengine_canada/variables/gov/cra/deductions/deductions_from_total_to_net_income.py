@@ -6,7 +6,7 @@ class deductions_from_total_to_net_income(Variable):
     entity = Person
     label = "Deductions from Total to Net Income"
     unit = CAD
-    documentation = "Deductions used in the calculation of Net Income"
+    documentation = "Currently includes only the child care deduction."
     definition_period = YEAR
     reference = "SPSD/M 29.0 Variable Guide, Page 8"
 
