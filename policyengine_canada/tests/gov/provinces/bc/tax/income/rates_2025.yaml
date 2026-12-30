@@ -1,0 +1,107 @@
+- name: BC first bracket ceiling
+  period: 2025
+  absolute_error_margin: 0.001
+  input:
+    province_code: BC
+    bc_taxable_income: 49_279
+  output:
+    bc_income_tax_before_credits: 2_493.5174
+
+- name: BC first dollar at 7.70%
+  period: 2025
+  absolute_error_margin: 0.001
+  input:
+    province_code: BC
+    bc_taxable_income: 49_280
+  output:
+    bc_income_tax_before_credits: 2_493.5944
+
+- name: BC second bracket ceiling
+  period: 2025
+  absolute_error_margin: 0.001
+  input:
+    province_code: BC
+    bc_taxable_income: 98_560
+  output:
+    bc_income_tax_before_credits: 6_288.1544
+
+- name: BC first dollar at 10.50%
+  period: 2025
+  absolute_error_margin: 0.001
+  input:
+    province_code: BC
+    bc_taxable_income: 98_561
+  output:
+    bc_income_tax_before_credits: 6_288.2594
+
+- name: BC third bracket ceiling
+  period: 2025
+  absolute_error_margin: 0.001
+  input:
+    province_code: BC
+    bc_taxable_income: 113_158
+  output:
+    bc_income_tax_before_credits: 7_820.9444
+
+- name: BC first dollar at 12.29%
+  period: 2025
+  absolute_error_margin: 0.001
+  input:
+    province_code: BC
+    bc_taxable_income: 113_159
+  output:
+    bc_income_tax_before_credits: 7_821.0673
+
+- name: BC fourth bracket ceiling
+  period: 2025
+  absolute_error_margin: 0.001
+  input:
+    province_code: BC
+    bc_taxable_income: 137_407
+  output:
+    bc_income_tax_before_credits: 10_801.1465
+
+- name: BC first dollar at 14.70%
+  period: 2025
+  absolute_error_margin: 0.001
+  input:
+    province_code: BC
+    bc_taxable_income: 137_408
+  output:
+    bc_income_tax_before_credits: 10_801.2935
+
+- name: BC fifth bracket ceiling
+  period: 2025
+  absolute_error_margin: 0.001
+  input:
+    province_code: BC
+    bc_taxable_income: 186_306
+  output:
+    bc_income_tax_before_credits: 17_989.2995
+
+- name: BC first dollar at 16.80%
+  period: 2025
+  absolute_error_margin: 0.001
+  input:
+    province_code: BC
+    bc_taxable_income: 186_307
+  output:
+    bc_income_tax_before_credits: 17_989.4675
+
+- name: BC sixth bracket ceiling
+  period: 2025
+  absolute_error_margin: 0.001
+  input:
+    province_code: BC
+    bc_taxable_income: 259_829
+  output:
+    bc_income_tax_before_credits: 30_341.1635
+
+- name: BC first dollar at 20.50%
+  period: 2025
+  absolute_error_margin: 0.001
+  input:
+    province_code: BC
+    bc_taxable_income: 259_830
+  output:
+    bc_income_tax_before_credits: 30_341.3685
