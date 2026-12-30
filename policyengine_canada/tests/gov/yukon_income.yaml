@@ -1,0 +1,41 @@
+- name: Yukon child benefit and carbon rebate both reach net income
+  period: 2023
+  input:
+    people: &family
+      parent:
+        age: 36
+        is_head: true
+        employment_income: 12_000
+      child:
+        age: 7
+        is_head: false
+    household: &yukon
+      members: [parent, child]
+      province_code: YT
+  output:
+    yt_child_benefit: 820
+    yt_government_carbon_price_rebate: 704
+    benefits: 6_878.50
+    household_net_income: 18_878.50
+
+- name: Yukon without the child benefit
+  period: 2023
+  input:
+    people: *family
+    household:
+      <<: *yukon
+      yt_child_benefit: 0
+  output:
+    benefits: 6_058.50
+    household_net_income: 18_058.50
+
+- name: Yukon without the carbon rebate
+  period: 2023
+  input:
+    people: *family
+    household:
+      <<: *yukon
+      yt_government_carbon_price_rebate: 0
+  output:
+    benefits: 6_174.50
+    household_net_income: 18_174.50

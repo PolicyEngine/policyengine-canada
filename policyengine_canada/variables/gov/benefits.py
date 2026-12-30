@@ -21,4 +21,7 @@ class benefits(Variable):
         "nb_benefits",
         # Saskatchewan programs.
         "sk_benefits",
+        # Yukon programs.
+        "yt_child_benefit",
+        "yt_government_carbon_price_rebate",
     ]
