@@ -4,7 +4,7 @@
     province_code: NS
     ns_taxable_income: 29_589
   output:
-    ns_income_tax_before_credits: 2_600.8731
+    ns_income_tax_before_non_refundable_credits: 2_600.8731
 
 - name: Nova Scotia income tax; wrong province
   period: 2022
@@ -12,7 +12,7 @@
     province_code: AB
     ns_taxable_income: 46_225
   output:
-    ns_income_tax_before_credits: 0
+    ns_income_tax_before_non_refundable_credits: 0
 
 - name: Nova Scotia income tax higher bracket
   period: 2022
@@ -20,4 +20,14 @@
     province_code: NS
     ns_taxable_income: 160_000
   output:
-    ns_income_tax_before_credits: 24_737.46
+    ns_income_tax_before_non_refundable_credits: 24_737.46
+
+- name: Nova Scotia gross tax and public alias agree before credits
+  period: 2022
+  input:
+    province_code: NS
+    ns_taxable_income: 10_000
+  output:
+    ns_income_tax_before_credits: 879
+    ns_income_tax_before_non_refundable_credits: 879
+    ns_income_tax_before_refundable_credits: 879

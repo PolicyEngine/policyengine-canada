@@ -8,5 +8,5 @@ class ns_income_tax_before_refundable_credits(Variable):
     unit = CAD
     definition_period = YEAR
     reference = "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html"
-    adds = ["ns_income_tax_before_credits"]
+    adds = ["ns_income_tax_before_non_refundable_credits"]
     defined_for = ProvinceCode.NS
