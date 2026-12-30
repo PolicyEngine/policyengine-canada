@@ -7,8 +7,6 @@ class on_taxable_income(Variable):
     label = "Ontario taxable income"
     unit = CAD
     definition_period = YEAR
-    reference = "https://www.revenue.pa.gov/FormsandPublications/FormsforIndividuals/PIT/Documents/2021/2021_pa-40in.pdf#page=8"
+    reference = "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-26000-taxable-income.html"
     defined_for = ProvinceCode.ONT
-
-    def formula(person, period, parameters):
-        return person("total_individual_pre_tax_income", period)
+    adds = ["taxable_income"]

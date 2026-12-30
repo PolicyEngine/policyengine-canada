@@ -1,0 +1,57 @@
+- name: Alberta uses net income after child care
+  period: 2025
+  input:
+    province_code: AB
+    employment_income: 40_000
+    child_care_expense_deduction_person: 1_000
+  output:
+    ab_taxable_income: 39_000
+    ab_income_tax_before_credits: 3_900
+
+- name: Alberta without deductions
+  period: 2025
+  input:
+    province_code: AB
+    employment_income: 40_000
+  output:
+    ab_taxable_income: 40_000
+    ab_income_tax_before_credits: 4_000
+
+- name: British Columbia uses income after the forces deduction
+  period: 2025
+  input:
+    province_code: BC
+    employment_income: 40_000
+    canadian_armed_forces_and_personnel_deduction: 1_000
+  output:
+    bc_taxable_income: 39_000
+    bc_income_tax_before_credits: 1_973.40
+
+- name: British Columbia deduction crosses the first bracket
+  period: 2022
+  input:
+    province_code: BC
+    employment_income: 44_000
+    deductions_from_total_to_net_income: 1_000
+  output:
+    bc_taxable_income: 43_000
+    bc_income_tax_before_credits: 2_175.80
+
+- name: Yukon uses federal taxable income
+  period: 2025
+  input:
+    province_code: YT
+    employment_income: 40_000
+    child_care_expense_deduction_person: 1_000
+  output:
+    yt_taxable_income: 39_000
+    yt_income_tax_before_credits: 2_496
+
+- name: Quebec retains a separate provincial base
+  period: 2025
+  input:
+    province_code: QC
+    employment_income: 40_000
+    qc_taxable_income: 38_000
+  output:
+    qc_income_tax_before_credits: 5_320
